@@ -1,0 +1,547 @@
+{
+  "name": "经线方盒",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "angles",
+      "paths": [
+        "domain/angles.js"
+      ],
+      "responsibility": "提供 radians、degrees、wrap 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/longitude.js",
+        "domain/rotation.js",
+        "domain/sampling.js"
+      ]
+    },
+    {
+      "id": "bands",
+      "paths": [
+        "domain/bands.js"
+      ],
+      "responsibility": "提供 band 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/demo.js"
+      ]
+    },
+    {
+      "id": "camera",
+      "paths": [
+        "domain/camera.js"
+      ],
+      "responsibility": "提供 ray 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/probe.js",
+        "domain/render.js"
+      ]
+    },
+    {
+      "id": "color",
+      "paths": [
+        "domain/color.js"
+      ],
+      "responsibility": "提供 decode、encode、linearTable 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/sampling.js"
+      ]
+    },
+    {
+      "id": "demo",
+      "paths": [
+        "domain/demo.js"
+      ],
+      "responsibility": "提供 demo 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "faces",
+      "paths": [
+        "domain/faces.js"
+      ],
+      "responsibility": "提供 faces 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/layout.js",
+        "domain/project.js",
+        "domain/projection.js",
+        "domain/report.js",
+        "domain/strip.js",
+        "ui/edges.js",
+        "ui/inspection.js"
+      ]
+    },
+    {
+      "id": "grid",
+      "paths": [
+        "domain/grid.js"
+      ],
+      "responsibility": "提供 coordinate、pixelAt 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/probe.js",
+        "domain/render.js",
+        "domain/seams.js"
+      ]
+    },
+    {
+      "id": "layout",
+      "paths": [
+        "domain/layout.js"
+      ],
+      "responsibility": "提供 cellOrigin、cellAt 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/strip.js",
+        "ui/inspection.js"
+      ]
+    },
+    {
+      "id": "longitude",
+      "paths": [
+        "domain/longitude.js"
+      ],
+      "responsibility": "提供 spherical 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/camera.js"
+      ]
+    },
+    {
+      "id": "probe",
+      "paths": [
+        "domain/probe.js"
+      ],
+      "responsibility": "提供 probe 所定义的领域计算或数据。",
+      "consumers": [
+        "ui/inspection.js"
+      ]
+    },
+    {
+      "id": "project",
+      "paths": [
+        "domain/project.js"
+      ],
+      "responsibility": "提供 build 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "projection",
+      "paths": [
+        "domain/projection.js"
+      ],
+      "responsibility": "提供 direction、locate 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/camera.js",
+        "domain/seams.js"
+      ]
+    },
+    {
+      "id": "raster",
+      "paths": [
+        "domain/raster.js"
+      ],
+      "responsibility": "提供 raster、rgba、set 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/demo.js",
+        "domain/probe.js",
+        "domain/render.js",
+        "domain/sampling.js",
+        "domain/seams.js",
+        "domain/strip.js"
+      ]
+    },
+    {
+      "id": "render",
+      "paths": [
+        "domain/render.js"
+      ],
+      "responsibility": "提供 renderFace 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "report",
+      "paths": [
+        "domain/report.js"
+      ],
+      "responsibility": "提供 report 所定义的领域计算或数据。",
+      "consumers": [
+        "ui/files.js"
+      ]
+    },
+    {
+      "id": "rotation",
+      "paths": [
+        "domain/rotation.js"
+      ],
+      "responsibility": "提供 orientation 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "sample-meta",
+      "paths": [
+        "domain/sample-meta.js"
+      ],
+      "responsibility": "提供 bounds、footprint 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/sampling.js"
+      ]
+    },
+    {
+      "id": "sampling",
+      "paths": [
+        "domain/sampling.js"
+      ],
+      "responsibility": "提供 sampling 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/render.js"
+      ]
+    },
+    {
+      "id": "seams",
+      "paths": [
+        "domain/seams.js"
+      ],
+      "responsibility": "提供 seamEvidence 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "strip",
+      "paths": [
+        "domain/strip.js"
+      ],
+      "responsibility": "提供 cross 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "validation",
+      "paths": [
+        "domain/validation.js"
+      ],
+      "responsibility": "提供 validate 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/project.js"
+      ]
+    },
+    {
+      "id": "vectors",
+      "paths": [
+        "domain/vectors.js"
+      ],
+      "responsibility": "提供 dot、normalize 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/projection.js"
+      ]
+    },
+    {
+      "id": "main",
+      "paths": [
+        "main.js"
+      ],
+      "responsibility": "接收页面交互并串接当前项目状态与领域工作流。",
+      "consumers": []
+    },
+    {
+      "id": "ui-edges",
+      "paths": [
+        "ui/edges.js"
+      ],
+      "responsibility": "提供 edges 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-elements",
+      "paths": [
+        "ui/elements.js"
+      ],
+      "responsibility": "提供 element、definitionList 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/edges.js",
+        "ui/inspection.js"
+      ]
+    },
+    {
+      "id": "ui-files",
+      "paths": [
+        "ui/files.js"
+      ],
+      "responsibility": "提供 writeReport 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-inspection",
+      "paths": [
+        "ui/inspection.js"
+      ],
+      "responsibility": "提供 inspect 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-notice",
+      "paths": [
+        "ui/notice.js"
+      ],
+      "responsibility": "提供 show、handle 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-numbers",
+      "paths": [
+        "ui/numbers.js"
+      ],
+      "responsibility": "提供 bounded 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/parameters.js"
+      ]
+    },
+    {
+      "id": "ui-parameters",
+      "paths": [
+        "ui/parameters.js"
+      ],
+      "responsibility": "提供 params 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-pointer",
+      "paths": [
+        "ui/pointer.js"
+      ],
+      "responsibility": "提供 pixel 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-raster-io",
+      "paths": [
+        "ui/raster-io.js"
+      ],
+      "responsibility": "提供 openImage、paint、saveImage 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-save",
+      "paths": [
+        "ui/save.js"
+      ],
+      "responsibility": "提供 save、saveJson 所定义的页面交互或文件交付。",
+      "consumers": [
+        "ui/files.js",
+        "ui/raster-io.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "layout",
+      "name": "十字图校样",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "layout",
+        "faces",
+        "raster"
+      ],
+      "steps": [
+        "把六个重投影结果按既定槽位拼成一张十字图。",
+        "外围未占用区域透明，面尺寸改变时布局同比例变化。"
+      ],
+      "success": "外围未占用区域透明，面尺寸改变时布局同比例变化。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- layout"
+    },
+    {
+      "id": "identity",
+      "name": "中心射线采样",
+      "entry": "main.js",
+      "module_ids": [
+        "faces",
+        "projection",
+        "sampling",
+        "longitude"
+      ],
+      "steps": [
+        "由每面中心生成世界射线，在原全景经纬位置采样。",
+        "无旋转时正前方向读取预定中心颜色。"
+      ],
+      "success": "无旋转时正前方向读取预定中心颜色。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- identity"
+    },
+    {
+      "id": "yaw",
+      "name": "偏航重投影",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "rotation",
+        "camera",
+        "sampling"
+      ],
+      "steps": [
+        "旋转方向向量后读取球面纹理，保留输出面身份。",
+        "水平转向落到相邻经度，而非改变贴图面序。"
+      ],
+      "success": "水平转向落到相邻经度，而非改变贴图面序。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- yaw"
+    },
+    {
+      "id": "top",
+      "name": "上方坐标归属",
+      "entry": "main.js",
+      "module_ids": [
+        "faces",
+        "projection",
+        "probe",
+        "camera"
+      ],
+      "steps": [
+        "用上方面的平面坐标求空间射线，再回查面归属。",
+        "顶面方向对齐约定的上轴。"
+      ],
+      "success": "顶面方向对齐约定的上轴。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- top"
+    },
+    {
+      "id": "wrap",
+      "name": "经线横向环绕",
+      "entry": "main.js",
+      "module_ids": [
+        "longitude",
+        "sampling",
+        "color",
+        "raster"
+      ],
+      "steps": [
+        "取双线性邻点并按全景宽度环绕，从两侧取贡献。",
+        "日期线处不会把最后一列锁定成常色。"
+      ],
+      "success": "日期线处不会把最后一列锁定成常色。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- wrap"
+    },
+    {
+      "id": "alpha",
+      "name": "透明像素混合",
+      "entry": "main.js",
+      "module_ids": [
+        "sampling",
+        "color",
+        "raster"
+      ],
+      "steps": [
+        "在线性色空间用透明度加权，再转回输出像素。",
+        "透明像素的隐藏颜色不会污染实际边缘。"
+      ],
+      "success": "透明像素的隐藏颜色不会污染实际边缘。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- alpha"
+    },
+    {
+      "id": "seams",
+      "name": "邻面校样",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "seams",
+        "faces",
+        "report"
+      ],
+      "steps": [
+        "由边缘外侧射线确定邻面并加入报告。",
+        "每面得到四个不同邻面，顺序可查。"
+      ],
+      "success": "每面得到四个不同邻面，顺序可查。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- seams"
+    },
+    {
+      "id": "materials",
+      "name": "世界方向探针",
+      "entry": "main.js",
+      "module_ids": [
+        "probe",
+        "projection",
+        "camera",
+        "sample-meta"
+      ],
+      "steps": [
+        "交互探针读取选中像素，换算世界方向和源采样范围。",
+        "十字空槽没有可用像素来源。"
+      ],
+      "success": "十字空槽没有可用像素来源。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- materials"
+    },
+    {
+      "id": "aspect",
+      "name": "输入比例约束",
+      "entry": "main.js",
+      "module_ids": [
+        "project",
+        "validation",
+        "raster"
+      ],
+      "steps": [
+        "在投影前校验像素尺寸与等距柱状比例。",
+        "非 2:1 输入被拒绝。"
+      ],
+      "success": "非 2:1 输入被拒绝。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- aspect"
+    },
+    {
+      "id": "rotation",
+      "name": "姿态换算一致性",
+      "entry": "main.js",
+      "module_ids": [
+        "rotation",
+        "angles",
+        "vectors"
+      ],
+      "steps": [
+        "按设置顺序旋转单位向量，再检查约定轴。",
+        "旋转后向量保持单位长度。"
+      ],
+      "success": "旋转后向量保持单位长度。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- rotation"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "十字图校样",
+      "中心射线采样",
+      "偏航重投影",
+      "上方坐标归属",
+      "经线横向环绕",
+      "透明像素混合",
+      "邻面校样",
+      "世界方向探针",
+      "输入比例约束",
+      "姿态换算一致性"
+    ]
+  }
+}
