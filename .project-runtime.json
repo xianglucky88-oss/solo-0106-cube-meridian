@@ -47,6 +47,50 @@
     {
       "workflow_id": "rotation",
       "command": "npm run check -- rotation"
+    },
+    {
+      "workflow_id": "solid",
+      "command": "npm run check:skylight -- solid"
+    },
+    {
+      "workflow_id": "sampler",
+      "command": "npm run check:skylight -- sampler"
+    },
+    {
+      "workflow_id": "grazing",
+      "command": "npm run check:skylight -- grazing"
+    },
+    {
+      "workflow_id": "ordering",
+      "command": "npm run check:skylight -- ordering"
+    },
+    {
+      "workflow_id": "overlap",
+      "command": "npm run check:skylight -- overlap"
+    },
+    {
+      "workflow_id": "sealed",
+      "command": "npm run check:skylight -- sealed"
+    },
+    {
+      "workflow_id": "density",
+      "command": "npm run check:skylight -- density"
+    },
+    {
+      "workflow_id": "seeding",
+      "command": "npm run check:skylight -- seeding"
+    },
+    {
+      "workflow_id": "meshproof",
+      "command": "npm run check:skylight -- meshproof"
+    },
+    {
+      "workflow_id": "convergence",
+      "command": "npm run check:skylight -- convergence"
+    },
+    {
+      "workflow_id": "pose",
+      "command": "npm run check:skylight -- pose"
     }
   ]
 }

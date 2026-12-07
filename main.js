@@ -7,8 +7,10 @@ import {writeReport} from './ui/files.js';
 import {openImage,paint,saveImage} from './ui/raster-io.js';
 import {pixel} from './ui/pointer.js';
 import {handle,show} from './ui/notice.js';
+import {skylightPanel} from './ui/skylight-panel.js';
 const $=id=>document.getElementById(id), form=$('values'), canvas=$('cross'), notice=$('notice');
 let source=demo(), result;
+const skylightUI=skylightPanel($('skylight-values'),document.querySelector('.skylight'),notice,show,()=>result);
 function apply(next){
   const updated=build(next,params(form));source=next;result=updated;
   paint($('source'),source);paint(canvas,result.cross);

@@ -241,12 +241,140 @@
       ]
     },
     {
+      "id": "vectors",
+      "paths": [
+        "domain/vectors.js"
+      ],
+      "responsibility": "提供 dot、sub、add、scale、cross、normalize 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/projection.js",
+        "domain/polygon.js",
+        "domain/skylight.js",
+        "domain/mesh-proof.js"
+      ]
+    },
+    {
+      "id": "prng",
+      "paths": [
+        "domain/prng.js"
+      ],
+      "responsibility": "提供 hash32、rng 所定义的可重复随机数生成。",
+      "consumers": [
+        "domain/skylight-cells.js",
+        "domain/skylight.js"
+      ]
+    },
+    {
+      "id": "polygon",
+      "paths": [
+        "domain/polygon.js"
+      ],
+      "responsibility": "提供 polygon、opening、baffle、hit 所定义的三维凸平面开口与挡片及射线求交。",
+      "consumers": [
+        "domain/occlusion.js",
+        "domain/room-demo.js",
+        "tools/skylight-check.js"
+      ]
+    },
+    {
+      "id": "occlusion",
+      "paths": [
+        "domain/occlusion.js"
+      ],
+      "responsibility": "提供 scene、cast、visible 所定义的开口与挡片可见性裁决。",
+      "consumers": [
+        "domain/skylight-cells.js",
+        "domain/skylight.js",
+        "tools/skylight-check.js"
+      ]
+    },
+    {
+      "id": "solid-angle",
+      "paths": [
+        "domain/solid-angle.js"
+      ],
+      "responsibility": "提供 corner、solidAngle、cellSolidAngle、cellWeight、invertMonotone、bounds 所定义的立体角计算。",
+      "consumers": [
+        "domain/cell-sampling.js",
+        "domain/skylight-cells.js",
+        "tools/skylight-check.js"
+      ]
+    },
+    {
+      "id": "cell-sampling",
+      "paths": [
+        "domain/cell-sampling.js"
+      ],
+      "responsibility": "提供 sampleCell 所定义的方向格内按立体角均匀采样。",
+      "consumers": [
+        "domain/skylight-cells.js",
+        "domain/skylight.js",
+        "tools/skylight-check.js"
+      ]
+    },
+    {
+      "id": "skylight-cells",
+      "paths": [
+        "domain/skylight-cells.js"
+      ],
+      "responsibility": "提供 linearColor、findCell、buildCells 所定义的方向格线性色与覆盖率。",
+      "consumers": [
+        "domain/skylight.js"
+      ]
+    },
+    {
+      "id": "skylight",
+      "paths": [
+        "domain/skylight.js"
+      ],
+      "responsibility": "提供 skylight、cellColor、incident、weight、cosine 所定义的天光光线生成与可见性、色、密度查询。",
+      "consumers": [
+        "domain/mesh-proof.js",
+        "domain/room-demo.js",
+        "ui/skylight-panel.js",
+        "tools/skylight-check.js"
+      ]
+    },
+    {
+      "id": "mesh-proof",
+      "paths": [
+        "domain/mesh-proof.js"
+      ],
+      "responsibility": "提供 triangle、proof、fromRecords 所定义的带法线网格批平均校样。",
+      "consumers": [
+        "domain/room-demo.js",
+        "ui/skylight-panel.js",
+        "tools/skylight-check.js"
+      ]
+    },
+    {
+      "id": "room-demo",
+      "paths": [
+        "domain/room-demo.js"
+      ],
+      "responsibility": "提供 roomDemo、meshDemo、roomBounds 所定义的门窗、挡片与网格示例场景。",
+      "consumers": [
+        "ui/skylight-panel.js",
+        "tools/skylight-check.js"
+      ]
+    },
+    {
       "id": "main",
       "paths": [
         "main.js"
       ],
       "responsibility": "接收页面交互并串接当前项目状态与领域工作流。",
       "consumers": []
+    },
+    {
+      "id": "ui-skylight-panel",
+      "paths": [
+        "ui/skylight-panel.js"
+      ],
+      "responsibility": "提供 skylightPanel 所定义的天光校样交互、网格重算与光线交付。",
+      "consumers": [
+        "main.js"
+      ]
     },
     {
       "id": "ui-edges",
@@ -528,6 +656,191 @@
       "success": "旋转后向量保持单位长度。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- rotation"
+    },
+    {
+      "id": "solid",
+      "name": "方向格立体角",
+      "entry": "main.js",
+      "module_ids": [
+        "solid-angle",
+        "faces",
+        "vectors"
+      ],
+      "steps": [
+        "六面方向格按球面多边形求立体角，闭合积分等于 4π。",
+        "解析双重积分与球面三角结果互相一致。"
+      ],
+      "success": "闭合积分等于 4π，角格读数等于 π/6。",
+      "failure": "立体角闭合或解析对照出现偏差。",
+      "verification": "npm run check:skylight -- solid"
+    },
+    {
+      "id": "sampler",
+      "name": "格内立体角采样",
+      "entry": "main.js",
+      "module_ids": [
+        "cell-sampling",
+        "solid-angle",
+        "projection"
+      ],
+      "steps": [
+        "在方向格内按立体角均匀抽 u、v 并换算单位世界方向。",
+        "经验边缘分布与解析累积分布一致。"
+      ],
+      "success": "KS 偏差低于阈值且方向保持单位长度。",
+      "failure": "采样分布偏离立体角均匀约定。",
+      "verification": "npm run check:skylight -- sampler"
+    },
+    {
+      "id": "grazing",
+      "name": "擦边裁决",
+      "entry": "main.js",
+      "module_ids": [
+        "occlusion",
+        "polygon",
+        "vectors"
+      ],
+      "steps": [
+        "擦开口边缘不算入内，擦挡片边缘或共面经过算挡住。",
+        "开口内部射线正常收入。"
+      ],
+      "success": "擦开口为 false，擦挡片裁决为 baffle。",
+      "failure": "擦边裁决与工单约定相反。",
+      "verification": "npm run check:skylight -- grazing"
+    },
+    {
+      "id": "ordering",
+      "name": "开口挡片前后序",
+      "entry": "main.js",
+      "module_ids": [
+        "occlusion",
+        "polygon"
+      ],
+      "steps": [
+        "开口后的挡片不挡该开口，开口前的挡片挡住射线。",
+        "按射线参数 t 取最近交点。"
+      ],
+      "success": "后方挡片可见、前方挡片被挡。",
+      "failure": "前后序裁决错误。",
+      "verification": "npm run check:skylight -- ordering"
+    },
+    {
+      "id": "overlap",
+      "name": "开口重叠单计",
+      "entry": "main.js",
+      "module_ids": [
+        "occlusion",
+        "skylight",
+        "skylight-cells"
+      ],
+      "steps": [
+        "同一方向触达任一开口只收入一次，重叠开口不重复覆盖率与概率质量。",
+        "重复开口的覆盖率与单开口完全一致。"
+      ],
+      "success": "重叠场景覆盖率与单开口逐格相同。",
+      "failure": "重叠方向被重复计入概率质量。",
+      "verification": "npm run check:skylight -- overlap"
+    },
+    {
+      "id": "sealed",
+      "name": "无透入光归零",
+      "entry": "main.js",
+      "module_ids": [
+        "skylight",
+        "occlusion",
+        "polygon"
+      ],
+      "steps": [
+        "挡片完全封死开口时总质量、可见立体角与光线均为零。",
+        "任意方向的色与密度查询直接给零。"
+      ],
+      "success": "封闭场景 Z、可见立体角、记录数全部为零。",
+      "failure": "无透入光时仍产生非零读数。",
+      "verification": "npm run check:skylight -- sealed"
+    },
+    {
+      "id": "density",
+      "name": "入射色与密度",
+      "entry": "main.js",
+      "module_ids": [
+        "skylight",
+        "skylight-cells",
+        "color"
+      ],
+      "steps": [
+        "格内常量入射色为线性色乘覆盖率，密度按三通道均值在可见域归一。",
+        "概率质量合计为一，不可见方向密度为零。"
+      ],
+      "success": "质量合计为一且光线密度等于 cov·mean/Z。",
+      "failure": "色、覆盖率或密度归一不一致。",
+      "verification": "npm run check:skylight -- density"
+    },
+    {
+      "id": "seeding",
+      "name": "种子可重复",
+      "entry": "main.js",
+      "module_ids": [
+        "skylight",
+        "prng"
+      ],
+      "steps": [
+        "按种子可重复生成规定条数，保存方向、可见性、色与密度。",
+        "同种子逐字节一致，异种子不同。"
+      ],
+      "success": "同种子记录 JSON 相同，条数符合规定。",
+      "failure": "生成结果不可重复或条数不符。",
+      "verification": "npm run check:skylight -- seeding"
+    },
+    {
+      "id": "meshproof",
+      "name": "网格实收光重算",
+      "entry": "main.js",
+      "module_ids": [
+        "mesh-proof",
+        "skylight",
+        "vectors"
+      ],
+      "steps": [
+        "每条光线入射色乘非负余弦再除密度，按批平均。",
+        "改法线仍用原光线，零光线直接给零。"
+      ],
+      "success": "重算结果非负且可由导出光线复原。",
+      "failure": "重算依赖新光线或出现负值。",
+      "verification": "npm run check:skylight -- meshproof"
+    },
+    {
+      "id": "convergence",
+      "name": "校样收敛",
+      "entry": "main.js",
+      "module_ids": [
+        "skylight",
+        "mesh-proof",
+        "cell-sampling"
+      ],
+      "steps": [
+        "细分方向格后，蒙特卡洛估计趋近格级立体角参考值。",
+        "常量全景下覆盖率与余弦加权积分一致。"
+      ],
+      "success": "细网格估计与参考值偏差低于 5%。",
+      "failure": "估计不收敛或偏差超阈。",
+      "verification": "npm run check:skylight -- convergence"
+    },
+    {
+      "id": "pose",
+      "name": "全景姿态沿用",
+      "entry": "main.js",
+      "module_ids": [
+        "skylight",
+        "project",
+        "rotation"
+      ],
+      "steps": [
+        "天光方向格沿用六面约定与偏航、俯仰、滚转姿态。",
+        "偏航改变后同一开口格的入射线性色随之改变。"
+      ],
+      "success": "姿态变化反映到入射色。",
+      "failure": "天光校样脱离全景姿态或六面约定。",
+      "verification": "npm run check:skylight -- pose"
     }
   ],
   "complexity": {
@@ -541,7 +854,18 @@
       "邻面校样",
       "世界方向探针",
       "输入比例约束",
-      "姿态换算一致性"
+      "姿态换算一致性",
+      "方向格立体角",
+      "格内立体角采样",
+      "擦边裁决",
+      "开口挡片前后序",
+      "开口重叠单计",
+      "无透入光归零",
+      "入射色与密度",
+      "种子可重复",
+      "网格实收光重算",
+      "校样收敛",
+      "全景姿态沿用"
     ]
   }
 }
