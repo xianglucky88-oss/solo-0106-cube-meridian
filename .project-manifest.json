@@ -241,6 +241,61 @@
       ]
     },
     {
+      "id": "orient",
+      "paths": [
+        "domain/orient.js"
+      ],
+      "responsibility": "提供 orients、turn、invert、compose、orientRaster 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/restore.js",
+        "domain/rescale.js",
+        "ui/restore.js"
+      ]
+    },
+    {
+      "id": "measure",
+      "paths": [
+        "domain/measure.js"
+      ],
+      "responsibility": "提供 edgePositions、sidePoint、cornerSlots、measure、makeOrder、checkOrder 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/restore.js",
+        "domain/footprints.js",
+        "ui/restore.js",
+        "main.js"
+      ]
+    },
+    {
+      "id": "footprints",
+      "paths": [
+        "domain/footprints.js"
+      ],
+      "responsibility": "提供 feet 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/restore.js"
+      ]
+    },
+    {
+      "id": "rescale",
+      "paths": [
+        "domain/rescale.js"
+      ],
+      "responsibility": "提供 rescaleFace 所定义的领域计算或数据。",
+      "consumers": [
+        "domain/restore.js"
+      ]
+    },
+    {
+      "id": "restore",
+      "paths": [
+        "domain/restore.js"
+      ],
+      "responsibility": "提供 solve、deliver、scramble、groundTruth、sign、autoSign、placementGap、pairMap、geometry 所定义的领域计算或数据。",
+      "consumers": [
+        "main.js"
+      ]
+    },
+    {
       "id": "main",
       "paths": [
         "main.js"
@@ -347,7 +402,19 @@
       "responsibility": "提供 save、saveJson 所定义的页面交互或文件交付。",
       "consumers": [
         "ui/files.js",
-        "ui/raster-io.js"
+        "ui/raster-io.js",
+        "ui/restore.js",
+        "main.js"
+      ]
+    },
+    {
+      "id": "ui-restore",
+      "paths": [
+        "ui/restore.js"
+      ],
+      "responsibility": "提供 showOutcome、openOrder、saveOrder 所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
       ]
     }
   ],
@@ -528,6 +595,30 @@
       "success": "旋转后向量保持单位长度。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- rotation"
+    },
+    {
+      "id": "restore",
+      "name": "乱序方盒还原",
+      "entry": "main.js",
+      "module_ids": [
+        "restore",
+        "orient",
+        "measure",
+        "footprints",
+        "rescale",
+        "faces",
+        "projection",
+        "strip",
+        "ui-restore"
+      ],
+      "steps": [
+        "按工单的外沿测色恢复六图的面属、直角转向与镜像，定向签样锚定世界射线。",
+        "共棱仅同视线且双方实测的非角点计对并达工单对数，共角实测各侧两两比对合容差。",
+        "唯一合法才交原尺寸逐码无损六面，多解给世界射线证据，无解给冲突证据。"
+      ],
+      "success": "唯一合法才交原尺寸逐码无损六面，保留透明格 RGB。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- restore"
     }
   ],
   "complexity": {
@@ -541,7 +632,8 @@
       "邻面校样",
       "世界方向探针",
       "输入比例约束",
-      "姿态换算一致性"
+      "姿态换算一致性",
+      "乱序方盒还原"
     ]
   }
 }

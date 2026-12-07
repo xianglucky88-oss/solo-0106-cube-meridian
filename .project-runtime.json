@@ -47,6 +47,10 @@
     {
       "workflow_id": "rotation",
       "command": "npm run check -- rotation"
+    },
+    {
+      "workflow_id": "restore",
+      "command": "npm run check -- restore"
     }
   ]
 }
