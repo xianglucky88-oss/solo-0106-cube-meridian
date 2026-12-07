@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "check:cloud": "node tools/cloud-workflow.js",
+    "demo:cloud": "node tools/cloud-demo.js"
   }
 }
