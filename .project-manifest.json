@@ -528,6 +528,33 @@
       "success": "旋转后向量保持单位长度。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- rotation"
+    },
+    {
+      "id": "light",
+      "name": "灯域拆分与六面底图工单",
+      "entry": "tools/light-order.js",
+      "module_ids": [
+        "light-order",
+        "light-geo",
+        "light-cube",
+        "light-codes",
+        "light-measure",
+        "light-base",
+        "light-placement",
+        "light-allocate",
+        "light-verify"
+      ],
+      "steps": [
+        "按边界围成的等经纬足迹计量线性差的逐色净光量与亮度中心，跨经缝或共角按同一灯合并。",
+        "冲突（缺实测或负差）时保留原全景并标出冲突；码量不足或约束无解时保留上次签件。",
+        "底图灯内取无灯参考、域外取原图，六面格立体角加权均值量化到有限线性码与误差。",
+        "灯与分区可旋转及绕中心按大圆角距缩放，缩放前后角距小于 90 度。",
+        "未覆灯格保持底码，逐色增量介于零与满幅乘实际覆灯比例之间，成品码不超通道上限。",
+        "重开成品与底图，按实际线性差和格内均匀光量密度核对逐色总量与分区本色比例。"
+      ],
+      "success": "内置合成工单的 13 个端到端场景全部通过，signed/conflict/infeasible 三种裁决与签件保留均符合工单。",
+      "failure": "灯域计量、码值误差、增量界、总量/比例核对或签件保留中任一项与工单约定不符。",
+      "verification": "npm run check -- light"
     }
   ],
   "complexity": {

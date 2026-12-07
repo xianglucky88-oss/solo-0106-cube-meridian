@@ -7,6 +7,7 @@ import {cellAt} from '../domain/layout.js';
 import {raster,rgba,set} from '../domain/raster.js';
 import {sampling} from '../domain/sampling.js';
 import {report} from '../domain/report.js';
+import {runLightChecks} from './light-check.js';
 const settings={size:16,yaw:0,pitch:0,roll:0};
 const base=build(demo(),settings);
 const checks={
@@ -20,6 +21,7 @@ const checks={
   materials(){const picked=probe(base,{face:'pz',x:3,y:6});assert.deepEqual(picked.color,Array.from(rgba(base.cross,19,22)));assert.equal(picked.color[3],255);},
   aspect(){assert.throws(()=>build(raster(64,64),settings),/2:1/);assert.equal(build(raster(64,32),settings).tiles.nz.width,16);},
   rotation(){const mixed=build(demo(),{...settings,pitch:90,roll:30});const located=probe(mixed,{face:'pz',x:7,y:7}).source;assert.ok(located.latitude < -80);assert.equal(report(mixed).settings.roll,30);},
+  light(){runLightChecks();},
 };
 
 const ids=process.argv.length>2?process.argv.slice(2):Object.keys(checks);

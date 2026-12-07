@@ -1,0 +1,946 @@
+{
+  "format": "light-order-report/1",
+  "orderFormat": "light-order/1",
+  "orderId": "fixture-order",
+  "status": "signed",
+  "startedAt": "2026-12-07T18:12:04.051Z",
+  "finishedAt": "2026-12-07T18:12:04.333Z",
+  "grid": {
+    "width": 128,
+    "height": 64
+  },
+  "cube": {
+    "size": 16,
+    "orientation": {
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0
+    }
+  },
+  "channels": [
+    {
+      "id": "r",
+      "index": 0,
+      "codes": [
+        0,
+        0.03125,
+        0.0625,
+        0.09375,
+        0.125,
+        0.15625,
+        0.1875,
+        0.21875,
+        0.25,
+        0.28125,
+        0.3125,
+        0.34375,
+        0.375,
+        0.40625,
+        0.4375,
+        0.46875,
+        0.5,
+        0.53125,
+        0.5625,
+        0.59375,
+        0.625,
+        0.65625,
+        0.6875,
+        0.71875,
+        0.75,
+        0.78125,
+        0.8125,
+        0.84375,
+        0.875,
+        0.90625,
+        0.9375,
+        0.96875,
+        1
+      ],
+      "tolerance": 0.02,
+      "max": 1
+    },
+    {
+      "id": "g",
+      "index": 1,
+      "codes": [
+        0,
+        0.041666666666666664,
+        0.08333333333333333,
+        0.125,
+        0.16666666666666666,
+        0.20833333333333334,
+        0.25,
+        0.2916666666666667,
+        0.3333333333333333,
+        0.375,
+        0.4166666666666667,
+        0.4583333333333333,
+        0.5,
+        0.5416666666666666,
+        0.5833333333333334,
+        0.625,
+        0.6666666666666666,
+        0.7083333333333334,
+        0.75,
+        0.7916666666666666,
+        0.8333333333333334,
+        0.875,
+        0.9166666666666666,
+        0.9583333333333334,
+        1
+      ],
+      "tolerance": 0.025,
+      "max": 1
+    },
+    {
+      "id": "b",
+      "index": 2,
+      "codes": [
+        0,
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125,
+        0.15,
+        0.175,
+        0.2,
+        0.225,
+        0.25,
+        0.275,
+        0.3,
+        0.325,
+        0.35,
+        0.375,
+        0.4,
+        0.425,
+        0.45,
+        0.475,
+        0.5,
+        0.525,
+        0.55,
+        0.575,
+        0.6,
+        0.625,
+        0.65,
+        0.675,
+        0.7,
+        0.725,
+        0.75,
+        0.775,
+        0.8,
+        0.825,
+        0.85,
+        0.875,
+        0.9,
+        0.925,
+        0.95,
+        0.975,
+        1
+      ],
+      "tolerance": 0.015,
+      "max": 1
+    }
+  ],
+  "lights": [
+    {
+      "id": "lamp-east",
+      "pieceCount": 1,
+      "coveredPixels": 156,
+      "occupiedOmega": 0.36410698236477484,
+      "occupiedSolidAngleRatio": 0.028974713028813742,
+      "net": [
+        0.20041962122419962,
+        0.10943836397537518,
+        0.03624208748767412
+      ],
+      "meanDensity": [
+        0.5504415760514375,
+        0.30056650730673456,
+        0.09953691975993352
+      ],
+      "luminanceCenter": {
+        "lon": 39.37314147254861,
+        "lat": 9.638960890712902,
+        "weight": 0.12349620810406323
+      },
+      "channelCenters": [
+        {
+          "lon": 39.37455817146784,
+          "lat": 9.63952842779189
+        },
+        {
+          "lon": 39.371910390777316,
+          "lat": 9.638840598763597
+        },
+        {
+          "lon": 39.386897168401184,
+          "lat": 9.633316929227316
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "lamp-seam",
+      "pieceCount": 1,
+      "coveredPixels": 80,
+      "occupiedOmega": 0.19083618703800495,
+      "occupiedSolidAngleRatio": 0.015186261243953987,
+      "net": [
+        0.01907236591334548,
+        0.08586534817491741,
+        0.10494896126148111
+      ],
+      "meanDensity": [
+        0.09994103429423072,
+        0.4499426943476782,
+        0.5499426649128164
+      ],
+      "luminanceCenter": {
+        "lon": -177.18588042722436,
+        "lat": 0.001663257321379694,
+        "weight": 0.0730429970109571
+      },
+      "channelCenters": [
+        {
+          "lon": -177.17660113222598,
+          "lat": 0.012208547688305487
+        },
+        {
+          "lon": -177.1863461137551,
+          "lat": 0.0010742015261480298
+        },
+        {
+          "lon": -177.18707182840362,
+          "lat": 0.000794242819071116
+        }
+      ],
+      "conflicts": []
+    },
+    {
+      "id": "lamp-corner",
+      "pieceCount": 2,
+      "coveredPixels": 128,
+      "occupiedOmega": 0.27768018363489777,
+      "occupiedSolidAngleRatio": 0.0220970869120796,
+      "net": [
+        0.06940969902811604,
+        0.06945849863727543,
+        0.0694397812819151
+      ],
+      "meanDensity": [
+        0.24996273813826772,
+        0.2501384784756609,
+        0.250071072313956
+      ],
+      "luminanceCenter": {
+        "lon": -65.66394413712099,
+        "lat": -21.75453621498232,
+        "weight": 0.06944677244731112
+      },
+      "channelCenters": [
+        {
+          "lon": -65.66365555923208,
+          "lat": -21.75564660517604
+        },
+        {
+          "lon": -65.66508840138762,
+          "lat": -21.754942094792636
+        },
+        {
+          "lon": -65.65345649421802,
+          "lat": -21.74724617087516
+        }
+      ],
+      "conflicts": []
+    }
+  ],
+  "placements": [
+    {
+      "lightId": "lamp-east",
+      "placedRings": [
+        [
+          [
+            22.500000000000004,
+            28.125
+          ],
+          [
+            56.25,
+            28.125
+          ],
+          [
+            56.249999999999986,
+            -8.4375
+          ],
+          [
+            22.5,
+            -8.437499999999998
+          ]
+        ]
+      ],
+      "scale": null,
+      "rotation": {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0
+      }
+    },
+    {
+      "lightId": "lamp-seam",
+      "placedRings": [
+        [
+          [
+            171.5625,
+            14.0625
+          ],
+          [
+            -165.9375,
+            14.0625
+          ],
+          [
+            -165.9375,
+            -14.0625
+          ],
+          [
+            171.5625,
+            -14.0625
+          ]
+        ]
+      ],
+      "scale": null,
+      "rotation": {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0
+      }
+    },
+    {
+      "lightId": "lamp-corner",
+      "placedRings": [
+        [
+          [
+            -90,
+            -22.5
+          ],
+          [
+            -67.5,
+            -22.5
+          ],
+          [
+            -67.5,
+            -44.999999999999986
+          ],
+          [
+            -90,
+            -44.999999999999986
+          ]
+        ],
+        [
+          [
+            -67.5,
+            0
+          ],
+          [
+            -45,
+            0
+          ],
+          [
+            -44.99999999999999,
+            -22.500000000000007
+          ],
+          [
+            -67.5,
+            -22.5
+          ]
+        ]
+      ],
+      "scale": null,
+      "rotation": {
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0
+      }
+    }
+  ],
+  "partitions": [
+    {
+      "id": "partition-P",
+      "sampledCells": 16200,
+      "lightId": null
+    },
+    {
+      "id": "partition-Q",
+      "sampledCells": 16200,
+      "lightId": null
+    },
+    {
+      "id": "partition-R",
+      "sampledCells": 16200,
+      "lightId": null
+    },
+    {
+      "id": "partition-S",
+      "sampledCells": 16200,
+      "lightId": null
+    }
+  ],
+  "base": {
+    "cellCount": 1536,
+    "splitBoundaryPixels": 0,
+    "codeFailures": 0
+  },
+  "allocation": {
+    "sourceTotals": [
+      0.28890168616566114,
+      0.264762210787568,
+      0.2106308300310703
+    ],
+    "cubeTotals": {
+      "base": [
+        1.671819287770999,
+        1.991834646927826,
+        2.405768297921263
+      ],
+      "finished": [
+        1.9607113597147172,
+        2.256597093886872,
+        2.6163565147398984
+      ],
+      "light": [
+        0.2888920719437182,
+        0.2647624469590452,
+        0.21058821681863243
+      ]
+    },
+    "perChannel": [
+      {
+        "channel": "r",
+        "achievedLightTotal": 0.2888920719437182,
+        "residual": 0.000009614221942955137,
+        "tolerance": 0.006,
+        "moves": 4,
+        "cellViolations": 0
+      },
+      {
+        "channel": "g",
+        "achievedLightTotal": 0.2647624469590452,
+        "residual": -2.361714772081136e-7,
+        "tolerance": 0.008,
+        "moves": 12,
+        "cellViolations": 0
+      },
+      {
+        "channel": "b",
+        "achievedLightTotal": 0.21058821681863243,
+        "residual": 0.00004261321243786975,
+        "tolerance": 0.008,
+        "moves": 1,
+        "cellViolations": 0
+      }
+    ],
+    "partitionAccounts": [
+      {
+        "id": "partition-P",
+        "lightId": null,
+        "baseTotal": [
+          0.473052278710031,
+          0.5640732609442553,
+          0.5471775421371224
+        ],
+        "finishedTotal": [
+          0.4840880610751086,
+          0.6193080765905329,
+          0.6148636739762657
+        ],
+        "lightTotal": [
+          0.011035782365077573,
+          0.055234815646277635,
+          0.0676861318391433
+        ]
+      },
+      {
+        "id": "partition-Q",
+        "lightId": null,
+        "baseTotal": [
+          0.3630977592744887,
+          0.4324851134503864,
+          0.6553219762650739
+        ],
+        "finishedTotal": [
+          0.4324301671226937,
+          0.5019202934349875,
+          0.724282450738317
+        ],
+        "lightTotal": [
+          0.06933240784820505,
+          0.06943517998460103,
+          0.06896047447324305
+        ]
+      },
+      {
+        "id": "partition-R",
+        "lightId": null,
+        "baseTotal": [
+          0.4730522787100311,
+          0.5634322100135277,
+          0.5471775421371224
+        ],
+        "finishedTotal": [
+          0.674052787948628,
+          0.6677775932108206,
+          0.5822031456408155
+        ],
+        "lightTotal": [
+          0.2010005092385969,
+          0.10434538319729292,
+          0.035025603503693103
+        ]
+      },
+      {
+        "id": "partition-S",
+        "lightId": null,
+        "baseTotal": [
+          0.3626169710764435,
+          0.4318440625196598,
+          0.6560912373819461
+        ],
+        "finishedTotal": [
+          0.37014034356828157,
+          0.46759113065053326,
+          0.6950072443844982
+        ],
+        "lightTotal": [
+          0.007523372491838098,
+          0.03574706813087347,
+          0.038916007002552155
+        ]
+      }
+    ]
+  },
+  "verification": {
+    "ok": true,
+    "totals": {
+      "sourceLight": [
+        0.28890168616566114,
+        0.264762210787568,
+        0.2106308300310703
+      ],
+      "reopenedLight": [
+        0.2888920719437182,
+        0.2647624469590452,
+        0.21058821681863243
+      ],
+      "reopenedBase": [
+        1.671819287770999,
+        1.991834646927826,
+        2.405768297921263
+      ],
+      "reopenedFinished": [
+        1.9607113597147172,
+        2.256597093886872,
+        2.6163565147398984
+      ],
+      "globalBaseSource": [
+        1.6342312903123144,
+        2.0091463405876877,
+        2.3876902090717276
+      ],
+      "sphereSr": 12.566370614359172
+    },
+    "checks": [
+      {
+        "name": "light-total:r",
+        "pass": true,
+        "channel": "r",
+        "sourceTotal": 0.28890168616566114,
+        "reopenedTotal": 0.2888920719437182,
+        "absoluteError": 0.000009614221942955137,
+        "relativeError": 0.00003327852485236856,
+        "tolerance": 0.006,
+        "mode": "full"
+      },
+      {
+        "name": "light-total:g",
+        "pass": true,
+        "channel": "g",
+        "sourceTotal": 0.264762210787568,
+        "reopenedTotal": 0.2647624469590452,
+        "absoluteError": 2.361714772081136e-7,
+        "relativeError": 8.920135411529927e-7,
+        "tolerance": 0.008,
+        "mode": "full"
+      },
+      {
+        "name": "light-total:b",
+        "pass": true,
+        "channel": "b",
+        "sourceTotal": 0.2106308300310703,
+        "reopenedTotal": 0.21058821681863243,
+        "absoluteError": 0.00004261321243786975,
+        "relativeError": 0.00020231232261480356,
+        "tolerance": 0.008,
+        "mode": "full"
+      },
+      {
+        "name": "partition-ratio:partition-P:r",
+        "pass": true,
+        "partition": "partition-P",
+        "channel": "r",
+        "sourceRatio": 0.2846574554531973,
+        "reopenedRatio": 0.2829565863788673,
+        "absoluteRatioError": 0.0017008690743300359,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-P:g",
+        "pass": true,
+        "partition": "partition-P",
+        "channel": "g",
+        "sourceRatio": 0.28378724580799397,
+        "reopenedRatio": 0.28319281513366223,
+        "absoluteRatioError": 0.0005944306743317362,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-P:b",
+        "pass": true,
+        "partition": "partition-P",
+        "channel": "b",
+        "sourceRatio": 0.22646886961082247,
+        "reopenedRatio": 0.2274439905995597,
+        "absoluteRatioError": 0.000975120988737227,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-Q:r",
+        "pass": true,
+        "partition": "partition-Q",
+        "channel": "r",
+        "sourceRatio": 0.21534254454680565,
+        "reopenedRatio": 0.21718720553738746,
+        "absoluteRatioError": 0.001844660990581809,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-Q:g",
+        "pass": true,
+        "partition": "partition-Q",
+        "channel": "g",
+        "sourceRatio": 0.21621275419200592,
+        "reopenedRatio": 0.2171290242979981,
+        "absoluteRatioError": 0.0009162701059921841,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-Q:b",
+        "pass": true,
+        "partition": "partition-Q",
+        "channel": "b",
+        "sourceRatio": 0.2735311303891792,
+        "reopenedRatio": 0.2723961309288654,
+        "absoluteRatioError": 0.0011349994603138125,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-R:r",
+        "pass": true,
+        "partition": "partition-R",
+        "channel": "r",
+        "sourceRatio": 0.2846574554531973,
+        "reopenedRatio": 0.2829565863788673,
+        "absoluteRatioError": 0.0017008690743300359,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-R:g",
+        "pass": true,
+        "partition": "partition-R",
+        "channel": "g",
+        "sourceRatio": 0.2837872458079941,
+        "reopenedRatio": 0.2828709757020024,
+        "absoluteRatioError": 0.0009162701059916567,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-R:b",
+        "pass": true,
+        "partition": "partition-R",
+        "channel": "b",
+        "sourceRatio": 0.22646886961082244,
+        "reopenedRatio": 0.2274439905995597,
+        "absoluteRatioError": 0.0009751209887372547,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-S:r",
+        "pass": true,
+        "partition": "partition-S",
+        "channel": "r",
+        "sourceRatio": 0.21534254454680574,
+        "reopenedRatio": 0.21689962170487515,
+        "absoluteRatioError": 0.0015570771580694087,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-S:g",
+        "pass": true,
+        "partition": "partition-S",
+        "channel": "g",
+        "sourceRatio": 0.21621275419200586,
+        "reopenedRatio": 0.21680718486633876,
+        "absoluteRatioError": 0.000594430674332902,
+        "tolerance": 0.02
+      },
+      {
+        "name": "partition-ratio:partition-S:b",
+        "pass": true,
+        "partition": "partition-S",
+        "channel": "b",
+        "sourceRatio": 0.27353113038917903,
+        "reopenedRatio": 0.27271588787201606,
+        "absoluteRatioError": 0.0008152425171629729,
+        "tolerance": 0.02
+      },
+      {
+        "name": "base-code-within-tolerance",
+        "pass": true,
+        "violations": 0
+      },
+      {
+        "name": "finished-code-bounds",
+        "pass": true,
+        "violations": 0
+      }
+    ],
+    "partitions": [
+      {
+        "id": "partition-P",
+        "lightId": null,
+        "sourceBase": [
+          0.46519612072229877,
+          0.5701701064205897,
+          0.5407375026293025
+        ],
+        "reopenedBase": [
+          0.473052278710031,
+          0.5640732609442553,
+          0.5471775421371224
+        ],
+        "reopenedLight": [
+          0.011035782365077733,
+          0.05523481564627816,
+          0.06768613183914342
+        ],
+        "channels": [
+          {
+            "channel": "r",
+            "sourceBaseAmount": 0.46519612072229877,
+            "reopenedBaseAmount": 0.473052278710031,
+            "sourceRatio": 0.2846574554531973,
+            "reopenedRatio": 0.2829565863788673,
+            "absoluteRatioError": 0.0017008690743300359,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.011035782365077733
+          },
+          {
+            "channel": "g",
+            "sourceBaseAmount": 0.5701701064205897,
+            "reopenedBaseAmount": 0.5640732609442553,
+            "sourceRatio": 0.28378724580799397,
+            "reopenedRatio": 0.28319281513366223,
+            "absoluteRatioError": 0.0005944306743317362,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.05523481564627816
+          },
+          {
+            "channel": "b",
+            "sourceBaseAmount": 0.5407375026293025,
+            "reopenedBaseAmount": 0.5471775421371224,
+            "sourceRatio": 0.22646886961082247,
+            "reopenedRatio": 0.2274439905995597,
+            "absoluteRatioError": 0.000975120988737227,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.06768613183914342
+          }
+        ]
+      },
+      {
+        "id": "partition-Q",
+        "lightId": null,
+        "sourceBase": [
+          0.35191952443386326,
+          0.43440306387325395,
+          0.6531076019065652
+        ],
+        "reopenedBase": [
+          0.3630977592744887,
+          0.4324851134503864,
+          0.6553219762650739
+        ],
+        "reopenedLight": [
+          0.06933240784820531,
+          0.06943517998460082,
+          0.0689604744732434
+        ],
+        "channels": [
+          {
+            "channel": "r",
+            "sourceBaseAmount": 0.35191952443386326,
+            "reopenedBaseAmount": 0.3630977592744887,
+            "sourceRatio": 0.21534254454680565,
+            "reopenedRatio": 0.21718720553738746,
+            "absoluteRatioError": 0.001844660990581809,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.06933240784820531
+          },
+          {
+            "channel": "g",
+            "sourceBaseAmount": 0.43440306387325395,
+            "reopenedBaseAmount": 0.4324851134503864,
+            "sourceRatio": 0.21621275419200592,
+            "reopenedRatio": 0.2171290242979981,
+            "absoluteRatioError": 0.0009162701059921841,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.06943517998460082
+          },
+          {
+            "channel": "b",
+            "sourceBaseAmount": 0.6531076019065652,
+            "reopenedBaseAmount": 0.6553219762650739,
+            "sourceRatio": 0.2735311303891792,
+            "reopenedRatio": 0.2723961309288654,
+            "absoluteRatioError": 0.0011349994603138125,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.0689604744732434
+          }
+        ]
+      },
+      {
+        "id": "partition-R",
+        "lightId": null,
+        "sourceBase": [
+          0.46519612072229877,
+          0.57017010642059,
+          0.5407375026293024
+        ],
+        "reopenedBase": [
+          0.4730522787100311,
+          0.5634322100135277,
+          0.5471775421371224
+        ],
+        "reopenedLight": [
+          0.20100050923859705,
+          0.10434538319729253,
+          0.03502560350369319
+        ],
+        "channels": [
+          {
+            "channel": "r",
+            "sourceBaseAmount": 0.46519612072229877,
+            "reopenedBaseAmount": 0.4730522787100311,
+            "sourceRatio": 0.2846574554531973,
+            "reopenedRatio": 0.2829565863788673,
+            "absoluteRatioError": 0.0017008690743300359,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.20100050923859705
+          },
+          {
+            "channel": "g",
+            "sourceBaseAmount": 0.57017010642059,
+            "reopenedBaseAmount": 0.5634322100135277,
+            "sourceRatio": 0.2837872458079941,
+            "reopenedRatio": 0.2828709757020024,
+            "absoluteRatioError": 0.0009162701059916567,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.10434538319729253
+          },
+          {
+            "channel": "b",
+            "sourceBaseAmount": 0.5407375026293024,
+            "reopenedBaseAmount": 0.5471775421371224,
+            "sourceRatio": 0.22646886961082244,
+            "reopenedRatio": 0.2274439905995597,
+            "absoluteRatioError": 0.0009751209887372547,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.03502560350369319
+          }
+        ]
+      },
+      {
+        "id": "partition-S",
+        "lightId": null,
+        "sourceBase": [
+          0.3519195244338634,
+          0.43440306387325384,
+          0.6531076019065649
+        ],
+        "reopenedBase": [
+          0.3626169710764435,
+          0.4318440625196598,
+          0.6560912373819461
+        ],
+        "reopenedLight": [
+          0.007523372491838107,
+          0.03574706813087358,
+          0.038916007002552405
+        ],
+        "channels": [
+          {
+            "channel": "r",
+            "sourceBaseAmount": 0.3519195244338634,
+            "reopenedBaseAmount": 0.3626169710764435,
+            "sourceRatio": 0.21534254454680574,
+            "reopenedRatio": 0.21689962170487515,
+            "absoluteRatioError": 0.0015570771580694087,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.007523372491838107
+          },
+          {
+            "channel": "g",
+            "sourceBaseAmount": 0.43440306387325384,
+            "reopenedBaseAmount": 0.4318440625196598,
+            "sourceRatio": 0.21621275419200586,
+            "reopenedRatio": 0.21680718486633876,
+            "absoluteRatioError": 0.000594430674332902,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.03574706813087358
+          },
+          {
+            "channel": "b",
+            "sourceBaseAmount": 0.6531076019065649,
+            "reopenedBaseAmount": 0.6560912373819461,
+            "sourceRatio": 0.27353113038917903,
+            "reopenedRatio": 0.27271588787201606,
+            "absoluteRatioError": 0.0008152425171629729,
+            "ratioTolerance": 0.02,
+            "pass": true,
+            "sourceLightAmount": null,
+            "reopenedPartitionLight": 0.038916007002552405
+          }
+        ]
+      }
+    ]
+  }
+}

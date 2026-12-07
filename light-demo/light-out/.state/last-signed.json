@@ -1,0 +1,28 @@
+{
+  "format": "light-signature/1",
+  "orderId": "fixture-order",
+  "orderHash": "f04f1e73573387b2efc98440e1928e54e6a0579c82f6b38971f51e8c4018cbf6",
+  "signedAt": "2026-12-07T18:12:04.346Z",
+  "bundleDir": "/workspace/light-demo/light-out/.state/signed/fixture-order-f04f1e735733",
+  "size": 16,
+  "artifacts": {
+    "base-codes.json": "fd73914d70811c148bb8dee1e8645b9a76f7054b6c501dac58ee357bab5e324c",
+    "finished-codes.json": "a8f522e9d3e16b35159a657ba4d1f23435b8c1d9b75caa2ea9e20b14135a31ae",
+    "base-cross.png": "e00f6f3fe26e5b696d72d71bb158ef60c40b07b0fcba1f4a135eecb85728e27e",
+    "finished-cross.png": "a81e35e0e7b9a61519c4152df6d56f7b2162c104c3524a72a8179064bbc5df00",
+    "base-faces/base-px.png": "087bd05ed5429d35edbdf946b331cd5c095f314d010bf68d94bbcc786379b4fa",
+    "finished-faces/finished-px.png": "d7abf88cc6be65ad2a9d8bc306a643da5dc7a1003848e4d83e1b3aeff385f4b0",
+    "base-faces/base-nx.png": "087bd05ed5429d35edbdf946b331cd5c095f314d010bf68d94bbcc786379b4fa",
+    "finished-faces/finished-nx.png": "583ae0e9050f030564815ad84170e00e2acbb717002be50bcf7f84d25d835c5f",
+    "base-faces/base-py.png": "f989f7ab06445cceca67fd6e92dac4997c202b688437c5c14fd16f90e5641d56",
+    "finished-faces/finished-py.png": "f989f7ab06445cceca67fd6e92dac4997c202b688437c5c14fd16f90e5641d56",
+    "base-faces/base-ny.png": "0ad3d19d6535df7d2d351f5f65a10ce96ef40c4d7749c0feb524d5b3b496a423",
+    "finished-faces/finished-ny.png": "14ea275fcdd7077578d74355631ca822933b63d98bf26451af0785a8b78a3e0e",
+    "base-faces/base-pz.png": "537553eeb853043dfa7ee5765f55c8dd64f91eb7e2ac7bf236a10af2b9378dae",
+    "finished-faces/finished-pz.png": "b27df2e71bccfd91a2cefed940a4815ebf290c45b46e19144826e23c2296c178",
+    "base-faces/base-nz.png": "537553eeb853043dfa7ee5765f55c8dd64f91eb7e2ac7bf236a10af2b9378dae",
+    "finished-faces/finished-nz.png": "1df9ca2e4efa844503a0fe2ea44c42055e9ecf8916355ef0bcef5a168fb23b74",
+    "report.json": "7d88d98f5d8f071066f70cb6187dd4a4cf994c0b2f5210772b10efcd6a8a3ebb"
+  },
+  "verificationOk": true
+}
