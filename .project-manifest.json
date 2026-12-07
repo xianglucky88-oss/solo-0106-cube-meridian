@@ -349,6 +349,69 @@
         "ui/files.js",
         "ui/raster-io.js"
       ]
+    },
+    {
+      "id": "polarization",
+      "paths": [
+        "domain/polarization.js"
+      ],
+      "responsibility": "提供 localBasis、targetBasis、shortArcRotation、rotateStokes、synthesizeTransport、analyzerReading、withinConvexHull 所定义的浮点偏振几何与合成。",
+      "consumers": [
+        "domain/polar-grid.js",
+        "domain/polar-cube.js",
+        "domain/polar.js",
+        "tools/polar-check.js",
+        "tools/polar-cli.js"
+      ]
+    },
+    {
+      "id": "polar-grid",
+      "paths": [
+        "domain/polar-grid.js"
+      ],
+      "responsibility": "提供至少四列的源经纬网 I/Q/U 数据、沿用原权重回绕的 queryPolarGrid、内置样例与 JSON 编解码。",
+      "consumers": [
+        "domain/polar-cube.js",
+        "domain/polar.js",
+        "ui/polar.js",
+        "tools/polar-check.js",
+        "tools/polar-cli.js"
+      ]
+    },
+    {
+      "id": "polar-cube",
+      "paths": [
+        "domain/polar-cube.js"
+      ],
+      "responsibility": "提供六面浮点偏振件渲染、姿态同转、JSON 往返与重开后的任意视线 queryPolarCube/queryPolarFaceTile 查询及伪彩光栅。",
+      "consumers": [
+        "domain/polar.js",
+        "ui/polar.js",
+        "tools/polar-check.js",
+        "tools/polar-cli.js"
+      ]
+    },
+    {
+      "id": "polar-barrel",
+      "paths": [
+        "domain/polar.js"
+      ],
+      "responsibility": "统一导出浮点偏振领域 API 与语义别名。",
+      "consumers": [
+        "ui/polar.js",
+        "tools/polar-check.js",
+        "tools/polar-cli.js"
+      ]
+    },
+    {
+      "id": "ui-polar",
+      "paths": [
+        "ui/polar.js"
+      ],
+      "responsibility": "提供偏振面板的样例载入、文件打开/导出、十字点击与任意经纬查询、检偏读数和零投影提示。",
+      "consumers": [
+        "main.js"
+      ]
     }
   ],
   "workflows": [
@@ -528,6 +591,27 @@
       "success": "旋转后向量保持单位长度。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- rotation"
+    },
+    {
+      "id": "polar",
+      "name": "浮点偏振短大圆合成与六面往返",
+      "entry": "main.js",
+      "module_ids": [
+        "polarization",
+        "polar-grid",
+        "polar-cube",
+        "polar-barrel",
+        "ui-polar"
+      ],
+      "steps": [
+        "源经纬网至少四列，存线性 I 与当地东/北基、45° 基的 Q、U，极点取零经度，沿用原经纬权重与回绕。",
+        "各邻格沿短大圆搬到目标视线后以目标基（面图横轴投影、视线叉乘水平轴）读值；姿态变化时方向与偏振同转。",
+        "六面浮点件可导出并重开，按任意视线查 I、Q、U 与检偏角读数；参考方向投影为零时提示另选。",
+        "格心保原值，结果在参与格共同凸包内（容差 0.001），恒定通道还原恒值，无偏振与检偏角无关，棱线共角对称且查询连续。"
+      ],
+      "success": "npm run check -- polar 的 14 组偏振规格校验全部通过，且原有 10 个主流程检查保持通过。",
+      "failure": "偏振合成、六面往返或不变量校验出现偏差。",
+      "verification": "npm run check -- polar"
     }
   ],
   "complexity": {

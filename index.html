@@ -1,4 +1,27 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>经线方盒</title><link rel="stylesheet" href="style.css"></head><body>
 <header><h1>经线方盒</h1><button id="demo">示例全景</button><label>打开全景<input id="upload" type="file" accept="image/*"></label></header><main>
 <section class="stage"><canvas id="cross" aria-label="六面十字图，点击面查看世界方向"></canvas><div class="exports"><button id="save">下载十字 PNG</button><button id="report">下载面拓扑</button></div></section>
-<aside><figure><canvas id="source" aria-label="全景源图"></canvas><figcaption>等距柱状输入</figcaption></figure><form id="values"><label>偏航 °<input type="number" name="yaw" value="0" step="0.1"></label><label>俯仰 °<input type="number" name="pitch" value="0" step="0.1"></label><label>滚转 °<input type="number" name="roll" value="0" step="0.1"></label><label>面边长<input type="number" name="size" value="96"></label><button>更新六面</button></form><p id="notice" role="status"></p><div id="probe"></div><div id="edges"></div></aside></main><script type="module" src="main.js"></script></body></html>
+<aside><figure><canvas id="source" aria-label="全景源图"></canvas><figcaption>等距柱状输入</figcaption></figure><form id="values"><label>偏航 °<input type="number" name="yaw" value="0" step="0.1"></label><label>俯仰 °<input type="number" name="pitch" value="0" step="0.1"></label><label>滚转 °<input type="number" name="roll" value="0" step="0.1"></label><label>面边长<input type="number" name="size" value="96"></label><button>更新六面</button></form><p id="notice" role="status"></p><div id="probe"></div><div id="edges"></div>
+<section id="polar-panel" class="polar-box" aria-label="浮点偏振">
+<h2>浮点偏振六面</h2>
+<div class="polar-buttons">
+<button id="polar-demo" type="button">内置偏振经纬网</button>
+<label class="file-button">打开偏振经纬网<input id="polar-grid-file" type="file" accept=".json,application/json"></label>
+<button id="polar-export" type="button">导出六面浮点件</button>
+<label class="file-button">重开六面浮点件<input id="polar-cube-file" type="file" accept=".json,application/json"></label>
+</div>
+<div class="polar-fields">
+<label>目标基参考<select id="polar-ref-mode"><option value="face">面图横轴投影</option><option value="venue">场馆参考方向</option></select></label>
+<label>参考方位角 °<input id="polar-ref-yaw" type="number" value="0" step="1"></label>
+<label>参考仰角 °<input id="polar-ref-pitch" type="number" value="0" step="1"></label>
+<label>查询经度 °<input id="polar-lon" type="number" value="0" step="0.1"></label>
+<label>查询纬度 °<input id="polar-lat" type="number" value="0" step="0.1"></label>
+<label>检偏角 °<input id="polar-analyzer" type="number" value="0" step="1"></label>
+</div>
+<button id="polar-query" type="button">按任意视线查 I / Q / U 与检偏读数</button>
+<figure><canvas id="polar-source" aria-label="偏振源经纬网伪彩预览"></canvas><figcaption>偏振源经纬网（色相=偏振轴角，饱和=偏振度，明暗=线性 I；至少四列）</figcaption></figure>
+<figure><canvas id="polar-cross" aria-label="偏振六面十字图，点击像素查询"></canvas><figcaption>六面浮点偏振十字（点击面像素查读；重开浮点件后仍可任意视线查询）</figcaption></figure>
+<p id="polar-notice" role="status"></p>
+<div id="polar-readout"></div>
+</section>
+</aside></main><script type="module" src="main.js"></script></body></html>

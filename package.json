@@ -9,6 +9,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "check:polar": "node tools/polar-check.js",
+    "polar:demo": "node tools/polar-cli.js demo-cube",
+    "polar:query": "node tools/polar-cli.js query-cube"
   }
 }

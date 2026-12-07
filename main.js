@@ -7,13 +7,16 @@ import {writeReport} from './ui/files.js';
 import {openImage,paint,saveImage} from './ui/raster-io.js';
 import {pixel} from './ui/pointer.js';
 import {handle,show} from './ui/notice.js';
+import {createPolarPanel} from './ui/polar.js';
 const $=id=>document.getElementById(id), form=$('values'), canvas=$('cross'), notice=$('notice');
+const polar=createPolarPanel();
 let source=demo(), result;
 function apply(next){
   const updated=build(next,params(form));source=next;result=updated;
   paint($('source'),source);paint(canvas,result.cross);
   const size=result.settings.size;
   select(size+Math.floor(size/2),size+Math.floor(size/2));
+  polar.syncSettings(result.settings);
   show(notice,`六面已生成，每面 ${size} × ${size} 像素。`);
 }
 function select(x,y){const face=inspect($('probe'),result,x,y); if(face) edges($('edges'),result,face);else $('edges').replaceChildren();}
@@ -23,3 +26,4 @@ $('demo').onclick=handle(notice,()=>apply(demo()));
 canvas.onclick=event=>select(...pixel(event,canvas));
 $('save').onclick=()=>saveImage(canvas,'经线方盒-十字.png');$('report').onclick=()=>writeReport(result);
 apply(source);
+polar.start();

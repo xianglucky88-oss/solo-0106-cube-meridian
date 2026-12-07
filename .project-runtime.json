@@ -47,6 +47,10 @@
     {
       "workflow_id": "rotation",
       "command": "npm run check -- rotation"
+    },
+    {
+      "workflow_id": "polar",
+      "command": "npm run check -- polar"
     }
   ]
 }
