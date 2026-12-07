@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-07T17:18:52.154Z",
+  "allOk": true,
+  "summary": [
+    {
+      "scenario": "control-clean-copy",
+      "expected": "ACCEPT",
+      "verdict": "ACCEPT",
+      "codes": [],
+      "ok": true,
+      "failedChecks": []
+    },
+    {
+      "scenario": "missing-face",
+      "expected": "REJECT",
+      "verdict": "REJECT",
+      "codes": [
+        "ARTIFACT_TAMPER",
+        "MISSING_FACE",
+        "ORIENTATION_PIXEL",
+        "PIXEL_RECORD",
+        "SVG_DIAGRAM"
+      ],
+      "ok": true,
+      "failedChecks": [
+        "ARTIFACT_TAMPER",
+        "MISSING_FACE",
+        "ORIENTATION_PIXEL",
+        "PIXEL_RECORD",
+        "SVG_DIAGRAM"
+      ]
+    },
+    {
+      "scenario": "mirror-face",
+      "expected": "REJECT",
+      "verdict": "REJECT",
+      "codes": [
+        "ARTIFACT_TAMPER",
+        "MIRROR_DETECTED",
+        "PIXEL_RECORD",
+        "SVG_DIAGRAM"
+      ],
+      "ok": true,
+      "failedChecks": [
+        "ARTIFACT_TAMPER",
+        "MIRROR_DETECTED",
+        "PIXEL_RECORD",
+        "SVG_DIAGRAM"
+      ]
+    },
+    {
+      "scenario": "cut-reversed",
+      "expected": "REJECT",
+      "verdict": "REJECT",
+      "codes": [
+        "CUT_REVERSED"
+      ],
+      "ok": true,
+      "failedChecks": [
+        "CUT_REVERSED"
+      ]
+    },
+    {
+      "scenario": "record-tamper",
+      "expected": "REJECT",
+      "verdict": "REJECT",
+      "codes": [
+        "ARTIFACT_TAMPER",
+        "PIXEL_RECORD"
+      ],
+      "ok": true,
+      "failedChecks": [
+        "ARTIFACT_TAMPER",
+        "PIXEL_RECORD"
+      ]
+    }
+  ]
+}

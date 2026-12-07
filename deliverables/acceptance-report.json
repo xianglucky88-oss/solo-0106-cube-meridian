@@ -1,0 +1,207 @@
+{
+  "schema": "lightbox-acceptance/1",
+  "generatedAt": "2026-12-07T17:19:36.622Z",
+  "workOrder": {
+    "id": "LX-20261207-01",
+    "path": "/workspace/deliverables/work-order.json",
+    "sha256": "ced44b30da3edce153aed59fd8d421322324b10962b7e48537366de5234bc3a5"
+  },
+  "dir": "deliverables",
+  "verdict": "ACCEPT",
+  "checks": [
+    {
+      "id": "work-order",
+      "name": "工单字段与约束",
+      "status": "PASS",
+      "detail": "S=64px；纸格 6×5；锚 pz@(2,2)；上沿 up；裁边白名单 7 条"
+    },
+    {
+      "id": "artifact-hash",
+      "name": "产物齐全且哈希互锁",
+      "status": "PASS",
+      "detail": "print.png 33938B sha=b7b2af5ac1a2…；record 11169290B sha=5a3c0b655b6e…"
+    },
+    {
+      "id": "print-dimensions",
+      "name": "印图尺寸",
+      "status": "PASS",
+      "detail": "384×320"
+    },
+    {
+      "id": "source-snapshot",
+      "name": "源全景快照",
+      "status": "PASS",
+      "detail": "source-panorama.png 512×256 与现有全景逐字节一致，可离线追溯纹素"
+    },
+    {
+      "id": "face-completeness",
+      "name": "六面齐全且锚格/上沿正确",
+      "status": "PASS",
+      "detail": "6/6 面；pz@(2,2) k=0（上沿朝up）；其余纸格全透明"
+    },
+    {
+      "id": "orientation-pixels",
+      "name": "逐面方向与像素复原",
+      "status": "PASS",
+      "detail": "6 面按图注旋转复位后与世界射线重渲染逐字节一致；4 旋转/4 镜像枚举中无镜像精确匹配"
+    },
+    {
+      "id": "pixel-record",
+      "name": "逐面像素校对记录",
+      "status": "PASS",
+      "detail": "24576 行全部通过：世界射线→原面→经纬→纹素足迹→线性取样颜色→纸格→print.png 像素一致；面序 px→nx→py→ny→pz→nz"
+    },
+    {
+      "id": "fold-cut-geometry",
+      "name": "折裁几何独立复核",
+      "status": "PASS",
+      "detail": "5 条折痕共格端点逐点一致；7 对裁边（K1,K2,K3,K4,K5,K6,K7）覆盖其余 7 棱；14 个端点码两侧同顶点、无交叉反接；裁边均在工单白名单；bbox=5×2=10"
+    },
+    {
+      "id": "selection-optimality",
+      "name": "外接矩形面积最小",
+      "status": "PASS",
+      "detail": "独立枚举 250 种排法、白名单可行 1 种；交付排法即最优（area=10 格，并列裁决 [\"areaCells\",\"widthCells\",\"heightCells\",\"signature\"]）"
+    },
+    {
+      "id": "svg-diagram",
+      "name": "折裁图 SVG",
+      "status": "PASS",
+      "detail": "内嵌印图与 print.png 同哈希；7 组配对、14 个端点码、5 条折痕标注齐全"
+    }
+  ],
+  "rejectionCodes": [],
+  "perFace": [
+    {
+      "face": "px",
+      "label": "东 +X",
+      "cell": [
+        3,
+        1
+      ],
+      "claimedK": 3,
+      "claimedMismatchedBytes": 0,
+      "maxChannelDiff": 0,
+      "bestRotationInterpretation": {
+        "k": 3,
+        "mismatch": 0
+      },
+      "bestMirror": {
+        "k": 3,
+        "mismatch": 3856
+      }
+    },
+    {
+      "face": "nx",
+      "label": "西 −X",
+      "cell": [
+        1,
+        2
+      ],
+      "claimedK": 0,
+      "claimedMismatchedBytes": 0,
+      "maxChannelDiff": 0,
+      "bestRotationInterpretation": {
+        "k": 0,
+        "mismatch": 0
+      },
+      "bestMirror": {
+        "k": 0,
+        "mismatch": 3844
+      }
+    },
+    {
+      "face": "py",
+      "label": "顶 +Y",
+      "cell": [
+        2,
+        1
+      ],
+      "claimedK": 0,
+      "claimedMismatchedBytes": 0,
+      "maxChannelDiff": 0,
+      "bestRotationInterpretation": {
+        "k": 0,
+        "mismatch": 0
+      },
+      "bestMirror": {
+        "k": 0,
+        "mismatch": 24
+      }
+    },
+    {
+      "face": "ny",
+      "label": "底 −Y",
+      "cell": [
+        4,
+        1
+      ],
+      "claimedK": 2,
+      "claimedMismatchedBytes": 0,
+      "maxChannelDiff": 0,
+      "bestRotationInterpretation": {
+        "k": 2,
+        "mismatch": 0
+      },
+      "bestMirror": {
+        "k": 3,
+        "mismatch": 3962
+      }
+    },
+    {
+      "face": "pz",
+      "label": "前 +Z",
+      "cell": [
+        2,
+        2
+      ],
+      "claimedK": 0,
+      "claimedMismatchedBytes": 0,
+      "maxChannelDiff": 0,
+      "bestRotationInterpretation": {
+        "k": 0,
+        "mismatch": 0
+      },
+      "bestMirror": {
+        "k": 0,
+        "mismatch": 2840
+      }
+    },
+    {
+      "face": "nz",
+      "label": "后 −Z",
+      "cell": [
+        0,
+        2
+      ],
+      "claimedK": 0,
+      "claimedMismatchedBytes": 0,
+      "maxChannelDiff": 0,
+      "bestRotationInterpretation": {
+        "k": 0,
+        "mismatch": 0
+      },
+      "bestMirror": {
+        "k": 0,
+        "mismatch": 2676
+      }
+    }
+  ],
+  "trace": {
+    "records": 24576,
+    "expectedRows": 24576,
+    "recordErrors": 0,
+    "truncated": false
+  },
+  "optimality": {
+    "totalLayouts": 250,
+    "feasibleCount": 1,
+    "bestSignature": "px@3,1,k3|nx@1,2,k0|py@2,1,k0|ny@4,1,k2|pz@2,2,k0|nz@0,2,k0"
+  },
+  "artifacts": {
+    "printSha256": "b7b2af5ac1a2510c724ea7a9bf46a8e3670711f24a3f8050c11753c436fa6d15",
+    "proofJsonlSha256": "5a3c0b655b6ecb32a480151fe25e83c001e4f5013837c9de30bdc3c567cfd70e",
+    "printBytes": 33938,
+    "proofLines": 24576
+  }
+}

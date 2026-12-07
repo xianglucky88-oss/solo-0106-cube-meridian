@@ -9,6 +9,10 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/workflow.js"
+    "check": "node tools/workflow.js",
+    "lightbox": "node tools/lightbox/make-deliverables.js deliverables/work-order.json",
+    "lightbox:verify": "node tools/lightbox/verify.js deliverables/work-order.json deliverables",
+    "lightbox:negative": "node tools/lightbox/negative-test.js",
+    "lightbox:explore": "node tools/lightbox/explore.js"
   }
 }

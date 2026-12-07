@@ -1,0 +1,58 @@
+{
+  "schema": "lightbox-work-order/1",
+  "id": "LX-20261207-01",
+  "title": "六面全景可折灯箱 · 首单（经线方盒）",
+  "issuedAt": "2026-12-07",
+  "edgeLengthPx": 64,
+  "edgeLengthMm": 200,
+  "paper": {
+    "cols": 6,
+    "rows": 5,
+    "gridUnit": "cell",
+    "cellMm": 200,
+    "coordinateOrigin": "左上角，col 向右、row 向下，均从 0 起"
+  },
+  "anchor": {
+    "face": "pz",
+    "col": 2,
+    "row": 2,
+    "note": "正面（前 +Z，沿用 domain/faces.js 的 pz 身份）必须落在该纸格"
+  },
+  "frontTop": "up",
+  "frontTopNote": "正面规范瓦片的上沿（世界 +Y / py 邻边）朝向纸面上方（row 减小方向），故正面旋转 k=0",
+  "allowedCutEdges": [
+    "nx|ny",
+    "nx|py",
+    "ny|nz",
+    "ny|pz",
+    "px|nz",
+    "px|pz",
+    "py|nz"
+  ],
+  "cutEdgeNote": "只许裁开的 7 条箱棱；其余 5 条箱棱必须作为纸上共格边（折痕）。棱 id 由相邻面 id 按 faces 顺序排序后以 | 连接。",
+  "source": {
+    "kind": "demo",
+    "description": "沿用现有内置 2:1 等距柱状全景 domain/demo.js（512×256 色带地形），旋转与取样沿用 domain/rotation.js 与 domain/sampling.js",
+    "width": 512,
+    "height": 256,
+    "pose": {"yaw": 0, "pitch": 0, "roll": 0}
+  },
+  "selection": {
+    "objective": "minimum-bounding-rectangle-area-cells",
+    "tieBreak": ["areaCells", "widthCells", "heightCells", "signature"],
+    "note": "在满足锚格、上沿、只转不镜像、共格必折与裁边白名单的全部排法中，取外接矩形面积（格数）最小者；并列时按宽度、高度、签名字典序确定性裁决。"
+  },
+  "verify": {"pixelTolerance": 0, "requireExactPixels": true},
+  "artifacts": {
+    "print": "print.png",
+    "printBbox": "print-bbox.png",
+    "foldCutDiagram": "fold-cut.svg",
+    "foldCutData": "fold-cut.json",
+    "pixelProofJsonl": "pixel-proof.jsonl",
+    "pixelProofSummary": "pixel-proof-summary.json",
+    "proofFaceDir": "proof-faces",
+    "acceptanceReport": "acceptance-report.json",
+    "acceptanceMarkdown": "验收报告.md"
+  },
+  "outputDir": "deliverables"
+}
