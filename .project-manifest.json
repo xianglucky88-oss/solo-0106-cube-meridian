@@ -349,6 +349,97 @@
         "ui/files.js",
         "ui/raster-io.js"
       ]
+    },
+    {
+      "id": "tile",
+      "paths": [
+        "domain/tile.js"
+      ],
+      "responsibility": "提供块号、正方格切分与重组所定义的领域计算或数据。",
+      "consumers": [
+        "domain/cube-sample.js",
+        "domain/bake.js",
+        "domain/pack.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "cube-sample",
+      "paths": [
+        "domain/cube-sample.js"
+      ],
+      "responsibility": "提供真实射线双线性查色、越面落点与射线块足迹所定义的领域计算或数据。",
+      "consumers": [
+        "domain/route.js",
+        "domain/player.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "route",
+      "paths": [
+        "domain/route.js"
+      ],
+      "responsibility": "提供预录路线、组与足迹汇总所定义的领域计算或数据。",
+      "consumers": [
+        "domain/planner.js",
+        "domain/player.js",
+        "ui/package.js"
+      ]
+    },
+    {
+      "id": "bake",
+      "paths": [
+        "domain/bake.js"
+      ],
+      "responsibility": "提供同方位粗细双档烘焙所定义的领域计算或数据。",
+      "consumers": [
+        "ui/package.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "planner",
+      "paths": [
+        "domain/planner.js"
+      ],
+      "responsibility": "提供预算内权重、成本与块号裁决所定义的领域计算或数据。",
+      "consumers": [
+        "ui/package.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "pack",
+      "paths": [
+        "domain/pack.js"
+      ],
+      "responsibility": "提供细档包封装、校验、解码与开包所定义的领域计算或数据。",
+      "consumers": [
+        "ui/package.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "player",
+      "paths": [
+        "domain/player.js"
+      ],
+      "responsibility": "提供路线播放与缺坏块回退所定义的领域计算或数据。",
+      "consumers": [
+        "ui/package.js",
+        "tools/workflow.js"
+      ]
+    },
+    {
+      "id": "ui-package",
+      "paths": [
+        "ui/package.js"
+      ],
+      "responsibility": "提供细档包导出、导入与播放串联所定义的页面交互或文件交付。",
+      "consumers": [
+        "main.js"
+      ]
     }
   ],
   "workflows": [
@@ -528,6 +619,97 @@
       "success": "旋转后向量保持单位长度。",
       "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
       "verification": "npm run check -- rotation"
+    },
+    {
+      "id": "tiles",
+      "name": "正方格无损分块",
+      "entry": "main.js",
+      "module_ids": [
+        "tile",
+        "faces",
+        "raster",
+        "cube-sample"
+      ],
+      "steps": [
+        "细档按面内正方格无损切分，块号按原面序行优先升序。",
+        "射线足迹收集全部非零权重触达块。"
+      ],
+      "success": "射线足迹收集全部非零权重触达块。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- tiles"
+    },
+    {
+      "id": "tiers",
+      "name": "真实射线双档查色",
+      "entry": "main.js",
+      "module_ids": [
+        "bake",
+        "cube-sample",
+        "projection",
+        "color",
+        "raster"
+      ],
+      "steps": [
+        "同方位烘焙粗档与细档两套六面。",
+        "非零越面脚沿真实方盒方向取邻面落点，共边两侧一致。"
+      ],
+      "success": "非零越面脚沿真实方盒方向取邻面落点，共边两侧一致。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- tiers"
+    },
+    {
+      "id": "plan",
+      "name": "预算择组裁决",
+      "entry": "main.js",
+      "module_ids": [
+        "planner",
+        "route",
+        "cube-sample",
+        "tile"
+      ],
+      "steps": [
+        "预算内先最大化细档组权重，再最小化成本，再按升序块号表择先。",
+        "只有整组非零细档足迹都有好块才用细档。"
+      ],
+      "success": "只有整组非零细档足迹都有好块才用细档。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- plan"
+    },
+    {
+      "id": "package",
+      "name": "细档包封装校验",
+      "entry": "main.js",
+      "module_ids": [
+        "pack",
+        "bake",
+        "planner",
+        "tile"
+      ],
+      "steps": [
+        "每块带校验和，开包识别缺块与坏块。",
+        "粗档全六面随包可独立播放。"
+      ],
+      "success": "粗档全六面随包可独立播放。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- package"
+    },
+    {
+      "id": "playback",
+      "name": "开包播放回退",
+      "entry": "main.js",
+      "module_ids": [
+        "player",
+        "pack",
+        "route",
+        "cube-sample"
+      ],
+      "steps": [
+        "沿原路线顺序播放并标记每帧所用档。",
+        "缺块或坏块使受影响组回粗档，其他完整组照常。"
+      ],
+      "success": "缺块或坏块使受影响组回粗档，其他完整组照常。",
+      "failure": "在流程校验中发现相同输入的实际产物与约定的读数或裁决出现偏差。",
+      "verification": "npm run check -- playback"
     }
   ],
   "complexity": {
@@ -541,7 +723,12 @@
       "邻面校样",
       "世界方向探针",
       "输入比例约束",
-      "姿态换算一致性"
+      "姿态换算一致性",
+      "正方格无损分块",
+      "真实射线双档查色",
+      "预算择组裁决",
+      "细档包封装校验",
+      "开包播放回退"
     ]
   }
 }

@@ -47,6 +47,26 @@
     {
       "workflow_id": "rotation",
       "command": "npm run check -- rotation"
+    },
+    {
+      "workflow_id": "tiles",
+      "command": "npm run check -- tiles"
+    },
+    {
+      "workflow_id": "tiers",
+      "command": "npm run check -- tiers"
+    },
+    {
+      "workflow_id": "plan",
+      "command": "npm run check -- plan"
+    },
+    {
+      "workflow_id": "package",
+      "command": "npm run check -- package"
+    },
+    {
+      "workflow_id": "playback",
+      "command": "npm run check -- playback"
     }
   ]
 }
